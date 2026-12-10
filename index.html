@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cancha Abierta: últimas noticias de NBA, ACB y Euroliga.">
+  <title>Cancha Abierta | Noticias de baloncesto</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#141d32;--panel2:#1b2942;--text:#f4f6fb;--muted:#aab5c8;--orange:#ff8a28;--line:#2b3953}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .topbar{background:#080c17;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:900;font-size:1.35rem;letter-spacing:.5px}.brand span{color:var(--orange)}
+    nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--muted);font-size:.94rem}nav a:hover{color:var(--orange)}
+    .hero{max-width:1120px;margin:34px auto 26px;padding:0 22px}
+    .hero-box{min-height:290px;border-radius:22px;padding:36px;display:flex;align-items:end;background:linear-gradient(90deg,rgba(5,9,18,.96),rgba(5,9,18,.45)),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=85') center/cover}
+    .eyebrow{color:var(--orange);font-weight:800;text-transform:uppercase;letter-spacing:1.7px;font-size:.78rem}
+    h1{font-size:clamp(2.2rem,6vw,4.3rem);line-height:1.02;margin:10px 0;max-width:650px}
+    .hero p{color:#d5dbea;max-width:580px;margin:0}
+    main{max-width:1120px;margin:0 auto;padding:0 22px 50px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 16px}
+    h2{font-size:1.55rem;margin:0}.section-head p{margin:0;color:var(--muted);font-size:.9rem}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+    .filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 15px;border-radius:30px;cursor:pointer;font-weight:700}
+    .filter.active,.filter:hover{background:var(--orange);border-color:var(--orange);color:#17100a}
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+    .card:hover{transform:translateY(-4px);border-color:var(--orange)}
+    .thumb{height:150px;background:linear-gradient(135deg,#263a5b,#111827);display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+    .content{padding:18px;display:flex;flex-direction:column;flex:1}
+    .tag{font-size:.72rem;color:var(--orange);font-weight:900;text-transform:uppercase;letter-spacing:1px}
+    h3{font-size:1.13rem;line-height:1.3;margin:9px 0}
+    .content p{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+    .meta{margin-top:auto;color:#8290a8;font-size:.78rem;display:flex;justify-content:space-between;gap:8px}
+    .read{display:inline-block;margin-top:13px;color:var(--orange);font-weight:800;font-size:.88rem}
+    .bottom-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-top:28px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+    .panel h2{margin-bottom:14px}
+    .fixture{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}
+    .fixture:last-child{border:0}.fixture strong{display:block}.fixture small{color:var(--muted)}
+    .time{color:var(--orange);font-weight:800;white-space:nowrap}
+    .newsletter p{color:var(--muted);font-size:.92rem}
+    input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0d1526;color:white;margin:8px 0 10px}
+    button.submit{width:100%;border:0;border-radius:9px;padding:12px;background:var(--orange);font-weight:900;cursor:pointer}
+    #status{font-size:.85rem;color:#9be2b0;min-height:1.2em}
+    footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:#8390a7;font-size:.82rem}
+    .note{color:#8592a8;font-size:.78rem;margin-top:18px}
+    @media(max-width:850px){.news-grid{grid-template-columns:repeat(2,1fr)}.bottom-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.nav{align-items:flex-start;flex-direction:column}.hero-box{padding:25px;min-height:260px}.news-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <a class="brand" href="#">CANCHA <span>ABIERTA.</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#noticias">Noticias</a><a href="#competiciones">Competiciones</a><a href="#agenda">Agenda</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <div class="eyebrow">Toda la actualidad del basket</div>
+        <h1>El baloncesto<br>no se detiene.</h1>
+        <p>NBA, Liga Endesa y Euroliga. Noticias, protagonistas y partidos para no perderte nada.</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="noticias">
+      <div class="section-head">
+        <div><div class="eyebrow">Última hora</div><h2>Noticias destacadas</h2></div>
+        <p>Actualizado: 10 de diciembre de 2026</p>
+      </div>
+      <div class="filters" aria-label="Filtrar noticias">
+        <button class="filter active" data-filter="Todas">Todas</button>
+        <button class="filter" data-filter="NBA">NBA</button>
+        <button class="filter" data-filter="ACB">ACB</button>
+        <button class="filter" data-filter="Euroliga">Euroliga</button>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <article class="card" data-category="ACB">
+          <div class="thumb" role="img" aria-label="Balón de baloncesto">🏀</div>
+          <div class="content">
+            <span class="tag">ACB · Actualidad</span>
+            <h3>Laprovittola utiliza su camiseta para visibilizar el acoso escolar</h3>
+            <p>El jugador del Joventut aprovechó el partido ante Valencia Basket para apoyar la campaña contra el bullying.</p>
+            <div class="meta"><span>9 diciembre 2026</span><span>3 min de lectura</span></div>
+            <a class="read" href="https://elpais.com/deportes/baloncesto/" target="_blank" rel="noopener">Leer noticia ↗</a>
+          </div>
+        </article>
+        <article class="card" data-category="ACB">
+          <div class="thumb" role="img" aria-label="Cancha de baloncesto">🏟️</div>
+          <div class="content">
+            <span class="tag">ACB · Real Madrid</span>
+            <h3>El Real Madrid mantiene su gran momento en Liga Endesa</h3>
+            <p>El conjunto blanco venció a Leyma Coruña por 83-104 y continúa con su racha positiva en la competición.</p>
+            <div class="meta"><span>8 diciembre 2026</span><span>2 min de lectura</span></div>
+            <a class="read" href="https://www.24segundosenblanco.es/2026/12/acb-leyma-coruna-real-madrid-a-seguir-con-el-invicto/" target="_blank" rel="noopener">Leer noticia ↗</a>
+          </div>
+        </article>
+        <article class="card" data-category="NBA">
+          <div class="thumb" role="img" aria-label="Jugador de baloncesto">⭐</div>
+          <div class="content">
+            <span class="tag">NBA · Historias</span>
+            <h3>Royce O’Neale recuerda con cariño su etapa en Gran Canaria</h3>
+            <p>El alero de Charlotte Hornets destaca cómo su temporada en España le ayudó a crecer como jugador y persona.</p>
+            <div class="meta"><span>10 diciembre 2026</span><span>3 min de lectura</span></div>
+            <a class="read" href="https://www.solobasket.com/nba/royce-oneale-hornets-gran-canaria-supercopa-barca" target="_blank" rel="noopener">Leer noticia ↗</a>
+          </div>
+        </article>
+        <article class="card" data-category="ACB">
+          <div class="thumb" role="img" aria-label="Baloncesto español">🔥</div>
+          <div class="content">
+            <span class="tag">ACB · Previa</span>
+            <h3>UCAM Murcia y Unicaja se enfrentan en un duelo importante</h3>
+            <p>El encuentro de Liga Endesa está previsto para este jueves a las 21:00, con la lucha por la Copa en el horizonte.</p>
+            <div class="meta"><span>10 diciembre 2026</span><span>2 min de lectura</span></div>
+            <a class="read" href="https://www.solobasket.com/liga-endesa/ucam-murcia-unicaja-horario-donde-ver-tv-liga-endesa" target="_blank" rel="noopener">Leer noticia ↗</a>
+          </div>
+        </article>
+        <article class="card" data-category="Euroliga">
+          <div class="thumb" role="img" aria-label="Aro de baloncesto">🏆</div>
+          <div class="content">
+            <span class="tag">Euroliga · Real Madrid</span>
+            <h3>El Real Madrid visita al Paris Basketball en la Euroliga</h3>
+            <p>El equipo madrileño busca sumar otra victoria a domicilio en la temporada europea.</p>
+            <div class="meta"><span>10 diciembre 2026</span><span>2 min de lectura</span></div>
+            <a class="read" href="https://www.gigantes.com/euroliga/cuando-juega-real-madrid" target="_blank" rel="noopener">Leer noticia ↗</a>
+          </div>
+        </article>
+        <article class="card" data-category="NBA">
+          <div class="thumb" role="img" aria-label="Balón naranja">🚀</div>
+          <div class="content">
+            <span class="tag">NBA · Copa</span>
+            <h3>Victor Wembanyama impulsa a San Antonio en la Copa NBA</h3>
+            <p>Los Spurs alcanzan la final del torneo tras un gran inicio de su joven estrella, según el resumen de la jornada.</p>
+            <div class="meta"><span>9 diciembre 2026</span><span>3 min de lectura</span></div>
+            <a class="read" href="https://www.eurohoops.net/es/" target="_blank" rel="noopener">Leer noticia ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Las noticias enlazan a sus medios originales. Consulta esos medios para posibles actualizaciones o cambios de última hora.</p>
+    </section>
+
+    <section class="bottom-grid" id="competiciones">
+      <div class="panel" id="agenda">
+        <div class="eyebrow">En la pista</div><h2>Agenda destacada</h2>
+        <div class="fixture"><div><strong>UCAM Murcia vs. Unicaja</strong><small>Liga Endesa · 10 diciembre</small></div><span class="time">21:00</span></div>
+        <div class="fixture"><div><strong>Paris Basketball vs. Real Madrid</strong><small>Euroliga · 10 diciembre</small></div><span class="time">20:45</span></div>
+        <div class="fixture"><div><strong>San Antonio Spurs vs. Boston Celtics</strong><small>Final Copa NBA · 11 diciembre</small></div><span class="time">02:00*</span></div>
+        <p class="note">*Hora peninsular orientativa. Comprueba horarios y retransmisiones en la web oficial de cada competición.</p>
+      </div>
+      <aside class="panel newsletter">
+        <div class="eyebrow">Comunidad basket</div><h2>Únete al equipo</h2>
+        <p>Déjanos tu correo para apuntarte a las novedades de Cancha Abierta. (Demostración visual: no envía datos.)</p>
+        <form id="newsletterForm">
+          <label for="email">Correo electrónico</label>
+          <input id="email" type="email" placeholder="tu@email.com" required>
+          <button class="submit" type="submit">Quiero recibir noticias</button>
+          <div id="status" aria-live="polite"></div>
+        </form>
+      </aside>
+    </section>
+  </main>
+  <footer>© 2026 Cancha Abierta · Proyecto web de baloncesto · Noticias enlazadas a sus fuentes originales.</footer>
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const cards = document.querySelectorAll('.card');
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const selected = button.dataset.filter;
+      cards.forEach(card => {
+        card.hidden = selected !== 'Todas' && card.dataset.category !== selected;
+      });
+    }));
+    document.getElementById('newsletterForm').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('status').textContent = '¡Gracias! Esta demo no almacena ni envía tu correo.';
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>
