@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelLab - Tienda de Videojuegos y Cultura Gamer</title>
+    <style>
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121214;
+            color: #e1e1e6;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Cabecera */
+        header {
+            background-color: #202024;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #29292e;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00b37e;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #c4c4cc;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #00b37e;
+        }
+
+        /* Sección Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #c4c4cc;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #00b37e;
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #00875f;
+        }
+
+        /* Contenedores y Secciones */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        /* Grid de Productos / Catálogo */
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto-card {
+            background-color: #202024;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #29292e;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+            border-color: #00b37e;
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .producto-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #00b37e;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .producto-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .producto-info p {
+            color: #c4c4cc;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .producto-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .precio {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Sección Historia */
+        .historia-section {
+            background-color: #1a1a1e;
+            padding: 4rem 0;
+            border-top: 1px solid #29292e;
+            border-bottom: 1px solid #29292e;
+        }
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .historia-box {
+            background-color: #202024;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #00b37e;
+        }
+
+        .historia-box h4 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .historia-box p {
+            color: #c4c4cc;
+            font-size: 0.95rem;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #09090a;
+            text-align: center;
+            padding: 2rem;
+            color: #8d8d99;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera y Navegación -->
+    <header>
+        <div class="logo">🎮 PixelLab</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#historia">Historia & Curiosidades</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu Tienda de Videojuegos Local</h1>
+            <p>Encuentra los mejores estrenos, hardware de alto rendimiento y revive la historia del gaming.</p>
+            <a href="#catalogo" class="btn">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <!-- Sección de Catálogo de Productos -->
+    <section id="catalogo" class="container">
+        <h2>Catálogo Destacado</h2>
+        <div class="grid-productos">
+            
+            <!-- Producto 1: Videojuego -->
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1612287233002-b1d48259d81d?auto=format&fit=crop&w=600&q=80" alt="Videojuego" class="producto-img">
+                <div class="producto-info">
+                    <div>
+                        <span class="producto-tag">Videojuego</span>
+                        <h3>Cyber RPG: Edición Coleccionista</h3>
+                        <p>Explora un mundo abierto futurista lleno de acción y decisiones críticas.</p>
+                    </div>
+                    <div class="producto-footer">
+                        <span class="precio">59.99 €</span>
+                        <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Comprar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2: Teclado -->
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80" alt="Teclado Mecánico" class="producto-img">
+                <div class="producto-info">
+                    <div>
+                        <span class="producto-tag">Teclado</span>
+                        <h3>Teclado Mecánico RGB Pro</h3>
+                        <p>Switches rojos ultrasensibles, iluminación personalizable y formato TKL compacto.</p>
+                    </div>
+                    <div class="producto-footer">
+                        <span class="precio">89.99 €</span>
+                        <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Comprar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3: Ratón -->
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80" alt="Ratón Gaming" class="producto-img">
+                <div class="producto-info">
+                    <div>
+                        <span class="producto-tag">Ratón</span>
+                        <h3>Ratón Óptico X-Viper</h3>
+                        <p>Sensor de alta precisión de 16,000 DPI y diseño ergonómico ultraligero.</p>
+                    </div>
+                    <div class="producto-footer">
+                        <span class="precio">49.99 €</span>
+                        <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Comprar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 4: Ordenador -->
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" alt="PC Gaming" class="producto-img">
+                <div class="producto-info">
+                    <div>
+                        <span class="producto-tag">Ordenador</span>
+                        <h3>PC Gaming Apex Station</h3>
+                        <p>Equipado con procesador de última gen, tarjeta gráfica dedicada y refrigeración líquida.</p>
+                    </div>
+                    <div class="producto-footer">
+                        <span class="precio">1,199.00 €</span>
+                        <button class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Comprar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección de Historia y Curiosidades -->
+    <section id="historia" class="historia-section">
+        <div class="container">
+            <h2>El Rincón del Gamer: Historia y Cultura</h2>
+            <div class="historia-grid">
+                <div class="historia-box">
+                    <h4>🕹️ Los Orígenes</h4>
+                    <p>Desde los primeros experimentos de los años 50 y el fenómeno de las recreativas con *Pac-Man*, hasta la revolución de las consolas domésticas que transformaron el entretenimiento.</p>
+                </div>
+                <div class="historia-box">
+                    <h4>💡 Curiosidades Legendarias</h4>
+                    <p>¿Sabías que el código Konami (*Arriba, Arriba, Abajo, Abajo, Izquierda, Derecha...*) nació originalmente para facilitar las pruebas de desarrollo del juego *Gradius*?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer id="contacto">
+        <p>&copy; 2026 PixelLab. Tu punto de encuentro gamer local. ¡Visítanos en nuestra tienda física!</p>
+    </footer>
+
+</body>
+</html>
