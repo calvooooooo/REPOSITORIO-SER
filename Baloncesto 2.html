@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bienvenido a Cancha Abierta, tu espacio para seguir la actualidad del baloncesto.">
+  <title>Inicio | Cancha Abierta</title>
+  <style>
+    :root{--bg:#090e1b;--panel:#141e33;--text:#f5f7fc;--muted:#aab6ca;--orange:#ff8a28;--line:#2a3852}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 15%,#24385b 0,transparent 38%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
+    header{border-bottom:1px solid var(--line);background:rgba(7,11,22,.75)}
+    .nav{max-width:1100px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:1.35rem;font-weight:900;letter-spacing:.6px}.logo span{color:var(--orange)}
+    .nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+    main{width:min(1100px,100%);margin:auto;padding:70px 24px;flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+    .eyebrow{color:var(--orange);font-size:.8rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(2.8rem,7vw,5.5rem);line-height:.98;letter-spacing:-2px;margin:17px 0}
+    h1 span{color:var(--orange)}
+    .intro{color:var(--muted);font-size:1.12rem;line-height:1.7;max-width:560px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:900;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-3px)}
+    .primary{background:var(--orange);color:#17100a}
+    .secondary{border:1px solid var(--line);color:var(--text);background:var(--panel)}
+    .visual{min-height:370px;border:1px solid var(--line);border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(180deg,rgba(8,13,25,.05),rgba(8,13,25,.8)),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=85') center/cover;display:flex;align-items:end;padding:25px}
+    .visual-text{position:relative}.visual-text small{color:var(--orange);font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+    .visual-text h2{font-size:2rem;margin:6px 0}
+    .features{max-width:1100px;width:100%;margin:0 auto 55px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
+    .feature .icon{font-size:1.7rem}.feature h3{margin:10px 0 5px}.feature p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+    footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#8390a7;font-size:.82rem}
+    @media(max-width:760px){main{grid-template-columns:1fr;padding-top:50px;gap:35px}.visual{min-height:280px}.features{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">CANCHA <span>ABIERTA.</span></div>
+      <a href="cancha_abierta.html">Ir a las noticias ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="eyebrow">Tu espacio de baloncesto</div>
+      <h1>Vive el basket.<br><span>Siente el juego.</span></h1>
+      <p class="intro">Bienvenido a Cancha Abierta. Descubre la actualidad del baloncesto, sigue las principales competiciones y no te pierdas las noticias de NBA, Liga Endesa y Euroliga.</p>
+      <div class="actions">
+        <a class="button primary" href="cancha_abierta.html">🏀 Entrar a las noticias <span>→</span></a>
+        <a class="button secondary" href="#sobre">Conocer la página</a>
+      </div>
+    </section>
+
+    <section class="visual" aria-label="Imagen de una cancha de baloncesto">
+      <div class="visual-text">
+        <small>La pasión por el baloncesto</small>
+        <h2>Todo empieza aquí.</h2>
+      </div>
+    </section>
+  </main>
+
+  <section class="features" id="sobre">
+    <article class="feature"><div class="icon">📰</div><h3>Noticias</h3><p>Accede a noticias y actualidad del mundo del baloncesto.</p></article>
+    <article class="feature"><div class="icon">🏆</div><h3>Competiciones</h3><p>Sigue NBA, ACB y Euroliga desde un mismo sitio.</p></article>
+    <article class="feature"><div class="icon">📅</div><h3>Agenda</h3><p>Consulta los partidos destacados y próximos encuentros.</p></article>
+  </section>
+
+  <footer>© 2026 Cancha Abierta · Proyecto web de baloncesto</footer>
+</body>
+</html>
